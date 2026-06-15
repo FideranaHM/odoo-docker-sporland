@@ -1,0 +1,307 @@
+services:
+  # Base MPT
+  db_mpt:
+    image: postgres:15
+    container_name: postgres_mpt
+    environment:
+      POSTGRES_DB: mpt_valdargent
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - ./db_mpt:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_mpt:
+    image: odoo:17
+    container_name: odoo_mpt
+    depends_on:
+      db_mpt:
+        condition: service_healthy
+    ports:
+      - "8169:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/mpt_valdargent:/var/lib/odoo/filestore/mpt_valdargent
+      - ./config/odoo_mpt.conf:/etc/odoo/odoo.conf
+    environment:
+      HOST: db_mpt
+      USER: odoo
+      PASSWORD: odoo
+    command: >
+      sh -c "pip install openpyxl geopy firebase-admin && odoo -c /etc/odoo/odoo.conf"
+    restart: always
+    networks:
+      - odoo_network
+
+  # Base AJIR
+  db_ajir:
+    image: postgres:15
+    container_name: postgres_ajir
+    environment:
+      POSTGRES_DB: ajir_2026-02-20_11-40-10
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - ./db_ajir:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_ajir:
+    image: odoo:17
+    container_name: odoo_ajir
+    depends_on:
+      db_ajir:
+        condition: service_healthy
+    ports:
+      - "8170:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/ajir_2026-02-20_11-40-10:/var/lib/odoo/filestore/ajir_2026-02-20_11-40-10
+      - ./config/odoo_ajir.conf:/etc/odoo/odoo.conf
+    environment:
+      HOST: db_ajir
+      USER: odoo
+      PASSWORD: odoo
+    command: >
+      sh -c "pip install openpyxl geopy firebase-admin && odoo -c /etc/odoo/odoo.conf"
+    restart: always
+    networks:
+      - odoo_network
+
+  # Base JARR
+  db_jarr:
+    image: postgres:15
+    container_name: postgres_jarr
+    environment:
+      POSTGRES_DB: jarr_2026-02-20_11-39-38
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - ./db_jarr:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_jarr:
+    image: odoo:17
+    container_name: odoo_jarr
+    depends_on:
+      db_jarr:
+        condition: service_healthy
+    ports:
+      - "8171:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/jarr_2026-02-20_11-39-38:/var/lib/odoo/filestore/jarr_2026-02-20_11-39-38
+      - ./config/odoo_jarr.conf:/etc/odoo/odoo.conf
+    environment:
+      HOST: db_jarr
+      USER: odoo
+      PASSWORD: odoo
+    command: >
+      sh -c "pip install openpyxl geopy firebase-admin && odoo -c /etc/odoo/odoo.conf"
+    restart: always
+    networks:
+      - odoo_network
+
+  # Base ONB93
+  db_onb93:
+    image: postgres:15
+    container_name: postgres_onb93
+    environment:
+      POSTGRES_DB: onb93_2026-02-27_07-55-50
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - ./db_onb93:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_onb93:
+    image: odoo:17
+    container_name: odoo_onb93
+    depends_on:
+      db_onb93:
+        condition: service_healthy
+    ports:
+      - "8172:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/onb93_2026-02-27_07-55-50:/var/lib/odoo/filestore/onb93_2026-02-27_07-55-50
+      - ./config/odoo_onb93.conf:/etc/odoo/odoo.conf
+    environment:
+      HOST: db_onb93
+      USER: odoo
+      PASSWORD: odoo
+    command: >
+      sh -c "pip install openpyxl geopy firebase-admin && odoo -c /etc/odoo/odoo.conf"
+    restart: always
+    networks:
+      - odoo_network
+
+  #db carfootball93
+  db_carfootball93:
+    image: postgres:15
+    container_name: postgres_carfootball93
+    environment:
+      POSTGRES_DB: carfootball93
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - ./db_carfootball93:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_carfootball93:
+    image: odoo:17
+    container_name: odoo_carfootball93
+    depends_on:
+      db_carfootball93:
+        condition: service_healthy
+    ports:
+      - "8173:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/carfootball93:/var/lib/odoo/filestore/carfootball93
+      - ./config/odoo_carfootball93.conf:/etc/odoo/odoo.conf
+    environment:
+      HOST: db_carfootball93
+      USER: odoo
+      PASSWORD: odoo
+    command: >
+      sh -c "pip install openpyxl geopy firebase-admin && odoo -c /etc/odoo/odoo.conf"
+    restart: always
+    networks:
+      - odoo_network
+
+  # Base IMPACT-FIGHT
+  db_impact_fight:
+    image: postgres:15
+    container_name: postgres_impact_fight
+    environment:
+      POSTGRES_DB: impact_fight
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - ./db_impact_fight:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_impact_fight:
+    image: odoo:17
+    container_name: odoo_impact_fight
+    depends_on:
+      db_impact_fight:
+        condition: service_healthy
+    ports:
+      - "8174:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/impact_fight:/var/lib/odoo/filestore/impact_fight
+      - ./config/odoo_impact_fight.conf:/etc/odoo/odoo.conf
+    environment:
+      HOST: db_impact_fight
+      USER: odoo
+      PASSWORD: odoo
+    command: >
+      sh -c "pip install openpyxl geopy firebase_admin && odoo -c /etc/odoo/odoo.conf"
+    restart: always
+    networks:
+      - odoo_network
+
+  #prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+    restart: always
+    networks:
+      - odoo_network
+
+  #grafana
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=admin
+    volumes:
+      - ./grafana:/var/lib/grafana
+    restart: always
+    networks:
+      - odoo_network
+
+  #suricata
+  suricata:
+    image: jasonish/suricata:latest
+    container_name: suricata
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./suricata:/var/lib/suricata
+    command: /usr/bin/suricata -c /var/lib/suricata/suricata.yaml -i eth0
+    restart: always
+    networks:
+      - odoo_network
+
+ #suricata_exporter
+  suricata_exporter:
+    image: suricata_exporter:local
+    container_name: suricata_exporter
+    ports:
+      - "9917:9917"
+    volumes:
+      - ./suricata:/var/run/suricata:ro
+    command: --suricata.socket-path=/var/run/suricata/suricata.socket
+    restart: always
+    networks:
+      - odoo_network 
+
+
+networks:
+  odoo_network:
+    driver: bridge

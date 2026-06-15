@@ -1,0 +1,38 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'postgres'
+    static_configs:
+      - targets:
+          - 'postgres_exporter_mpt:9187'
+          - 'postgres_exporter_ajir:9187'
+          - 'postgres_exporter_jarr:9187'
+          - 'postgres_exporter_onb93:9187'
+          - 'postgres_exporter_carfootball93:9187'
+          - 'postgres_exporter_impact_fight:9187'
+
+  - job_name: 'docker'
+    static_configs:
+      - targets: ['cadvisor:8080']
+
+  - job_name: 'odoo'
+    static_configs:
+      - targets:
+          - 'odoo_mpt:8069'
+          - 'odoo_ajir:8069'
+          - 'odoo_jarr:8069'
+          - 'odoo_onb93:8069'
+          - 'odoo_carfootball93:8069'
+          - 'odoo_impact_fight:8069'
+    metrics_path: '/metrics'
+
+  - job_name: 'suricata'
+    static_configs:
+      - targets: ['suricata_exporter:9917']
+
+
+  - job_name: 'node'
+    static_configs:
+      - targets: ['node_exporter:9100']

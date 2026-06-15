@@ -1,0 +1,30 @@
+# Fichiers de configuration sensibles
+config/*.conf
+
+# Volumes de bases de données
+db_*/
+db_*/*
+
+# Filestores
+data/filestore/
+
+# Logs
+*.log
+
+# Données de monitoring
+grafana/
+prometheus/data/
+
+# Données Suricata
+suricata/logs/
+
+# Fichiers temporaires
+*.tmp
+*.swp
+*~
+__pycache__/
+*.pyc
+.venv/
+addons/sporland/
+addons/sporland_backup_20260324_172827/
+sporland/

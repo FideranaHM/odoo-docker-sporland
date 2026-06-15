@@ -1,0 +1,29 @@
+{
+  "dashboard": {
+    "title": "Docker cAdvisor - Sporland",
+    "panels": [
+      {
+        "title": "CPU Usage (per container)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "sum(rate(container_cpu_user_seconds_total{container_label_com_docker_compose_service=~\"odoo_.*\"}[5m])) by (container_label_com_docker_compose_service)",
+            "legendFormat": "{{container_label_com_docker_compose_service}}"
+          }
+        ],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      },
+      {
+        "title": "Memory Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "sum(container_memory_working_set_bytes{container_label_com_docker_compose_service=~\"odoo_.*\"}) by (container_label_com_docker_compose_service)",
+            "legendFormat": "{{container_label_com_docker_compose_service}}"
+          }
+        ],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+      }
+    ]
+  }
+}

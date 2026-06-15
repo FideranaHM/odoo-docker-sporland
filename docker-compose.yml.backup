@@ -1,0 +1,196 @@
+services:
+  # ============ BASE DE DONNÉES MPT ============
+  db_mpt:
+    image: postgres:15
+    container_name: postgres_mpt
+    environment:
+      - POSTGRES_DB=mpt_valdargent
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+    volumes:
+      - ./db_mpt:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d mpt_valdargent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_mpt:
+    image: odoo:17
+    container_name: odoo_mpt
+    depends_on:
+      db_mpt:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=db_mpt
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/mpt_valdargent:/var/lib/odoo/filestore/mpt_valdargent
+      - ./config/odoo_mpt.conf:/etc/odoo/odoo.conf
+    command: 
+      - --db_host=db_mpt
+      - --db_port=5432
+      - --db_user=odoo
+      - --db_password=odoo
+      - --database=mpt_valdargent
+      - --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
+      - --dev=all
+      - --log-level=debug
+    restart: always
+    networks:
+      - odoo_network
+
+  # ============ BASE DE DONNÉES AJIR ============
+  db_ajir:
+    image: postgres:15
+    container_name: postgres_ajir
+    environment:
+      - POSTGRES_DB=ajir_2026-02-20_11-40-10
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+    volumes:
+      - ./db_ajir:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d ajir_2026-02-20_11-40-10"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_ajir:
+    image: odoo:17
+    container_name: odoo_ajir
+    depends_on:
+      db_ajir:
+        condition: service_healthy
+    ports:
+      - "8070:8069"
+    environment:
+      - HOST=db_ajir
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/ajir_2026-02-20_11-40-10:/var/lib/odoo/filestore/ajir_2026-02-20_11-40-10
+      - ./config/odoo_ajir.conf:/etc/odoo/odoo.conf
+    command:
+      - --db_host=db_ajir
+      - --db_port=5432
+      - --db_user=odoo
+      - --db_password=odoo
+      - --database=ajir_2026-02-20_11-40-10
+      - --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
+      - --dev=all
+      - --log-level=debug
+    restart: always
+    networks:
+      - odoo_network
+
+  # ============ BASE DE DONNÉES JARR ============
+  db_jarr:
+    image: postgres:15
+    container_name: postgres_jarr
+    environment:
+      - POSTGRES_DB=jarr_2026-02-20_11-39-38
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+    volumes:
+      - ./db_jarr:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d jarr_2026-02-20_11-39-38"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_jarr:
+    image: odoo:17
+    container_name: odoo_jarr
+    depends_on:
+      db_jarr:
+        condition: service_healthy
+    ports:
+      - "8071:8069"
+    environment:
+      - HOST=db_jarr
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/jarr_2026-02-20_11-39-38:/var/lib/odoo/filestore/jarr_2026-02-20_11-39-38
+      - ./config/odoo_jarr.conf:/etc/odoo/odoo.conf
+    command:
+      - --db_host=db_jarr
+      - --db_port=5432
+      - --db_user=odoo
+      - --db_password=odoo
+      - --database=jarr_2026-02-20_11-39-38
+      - --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
+      - --dev=all
+      - --log-level=debug
+    restart: always
+    networks:
+      - odoo_network
+
+  # ============ BASE DE DONNÉES ONB93 ============
+  db_onb93:
+    image: postgres:15
+    container_name: postgres_onb93
+    environment:
+      - POSTGRES_DB=onb93_2026-02-27_07-55-50
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+    volumes:
+      - ./db_onb93:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - odoo_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d onb93_2026-02-27_07-55-50"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo_onb93:
+    image: odoo:17
+    container_name: odoo_onb93
+    depends_on:
+      db_onb93:
+        condition: service_healthy
+    ports:
+      - "8072:8069"
+    environment:
+      - HOST=db_onb93
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./data/filestore/onb93_2026-02-27_07-55-50:/var/lib/odoo/filestore/onb93_2026-02-27_07-55-50
+      - ./config/odoo_onb93.conf:/etc/odoo/odoo.conf
+    command:
+      - --db_host=db_onb93
+      - --db_port=5432
+      - --db_user=odoo
+      - --db_password=odoo
+      - --database=onb93_2026-02-27_07-55-50
+      - --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
+      - --dev=all
+      - --log-level=debug
+    restart: always
+    networks:
+      - odoo_network
+
+networks:
+  odoo_network:
+    driver: bridge
